@@ -1,10 +1,10 @@
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
 
-CREATE [EXTERNAL] TABLE <table_name> (<column_specifications>)
-ROW FORMAT SERDE "com.ibm.spss.hive.serde2.xml.XmlSerDe"
-WITH SERDEPROPERTIES (
-["xml.processor.class"="<xml_processor_class_name>",]
-"column.xpath.<column_name>"="<xpath_query>",
+CREATE [EXTERNAL] TABLE <table_name> (<column_specifications>)    
+ROW FORMAT SERDE "com.ibm.spss.hive.serde2.xml.XmlSerDe"    
+WITH SERDEPROPERTIES (  
+["xml.processor.class"="<xml_processor_class_name>",]  
+"column.xpath.<column_name>"="<xpath_query>",  
 ...
 ["xml.map.specification.<element_name>"="<map_specification>"
 ...
