@@ -45,7 +45,7 @@ For example, the following XML...
    &lt;default&gt;0&lt;/default&gt;   
   &lt;/financial&gt;   
  &lt;/record&gt;   
-&lt;/records&gt;
+&lt;/records&gt;    
 ...would be represented by the following Hive DDL.  
 
 CREATE TABLE xml_bank(customer_id STRING, demographics map&lt;string,string&gt;, financial map&lt;string,string&gt;)  
