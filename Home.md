@@ -20,31 +20,31 @@ TBLPROPERTIES (
 );
 
 For example, the following XML...
-`&lt;records&gt;
- &lt;record customer_id=&quot;0000-JTALA&quot;&gt;
-  &lt;demographics&gt;
-   &lt;gender&gt;F&lt;/gender&gt;
-   &lt;agecat&gt;1&lt;/agecat&gt;
-   &lt;edcat&gt;1&lt;/edcat&gt;
-   &lt;jobcat&gt;2&lt;/jobcat&gt;
-   &lt;empcat&gt;2&lt;/empcat&gt;
-   &lt;retire&gt;0&lt;/retire&gt;
-   &lt;jobsat&gt;1&lt;/jobsat&gt;
-   &lt;marital&gt;1&lt;/marital&gt;
-   &lt;spousedcat&gt;1&lt;/spousedcat&gt;
-   &lt;residecat&gt;4&lt;/residecat&gt;
-   &lt;homeown&gt;0&lt;/homeown&gt;
-   &lt;hometype&gt;2&lt;/hometype&gt;
-   &lt;addresscat&gt;2&lt;/addresscat&gt;
-  &lt;/demographics&gt;
-  &lt;financial&gt;
-   &lt;income&gt;18&lt;/income&gt;
-   &lt;creddebt&gt;1.003392&lt;/creddebt&gt;
-   &lt;othdebt&gt;2.740608&lt;/othdebt&gt;
-   &lt;default&gt;0&lt;/default&gt;
-  &lt;/financial&gt;
- &lt;/record&gt;
-&lt;/records&gt;`
+`<records>
+<record customer_id="0000-JTALA">
+<demographics>
+<gender>F</gender>
+<agecat>1</agecat>
+<edcat>1</edcat>
+<jobcat>2</jobcat>
+<empcat>2</empcat>
+<retire>0</retire>
+<jobsat>1</jobsat>
+<marital>1</marital>
+<spousedcat>1</spousedcat>
+<residecat>4</residecat>
+<homeown>0</homeown>
+<hometype>2</hometype>
+<addresscat>2</addresscat>
+</demographics>
+<financial>
+<income>18</income>
+<creddebt>1.003392</creddebt>
+<othdebt>2.740608</othdebt>
+<default>0</default>
+</financial>
+</record>
+</records>`
 
 ...would be represented by the following Hive DDL.
 
