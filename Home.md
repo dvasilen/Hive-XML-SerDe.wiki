@@ -4,7 +4,7 @@ CREATE [EXTERNAL] TABLE <table_name> (&lt;column_specifications&gt;)
 ROW FORMAT SERDE "com.ibm.spss.hive.serde2.xml.XmlSerDe"    
 WITH SERDEPROPERTIES (  
 ["xml.processor.class"="&lt;xml_processor_class_name&gt;",]  
-"column.xpath.&lt;column_name&gt;"="&lt;<xpath_query&gt;",  
+"column.xpath.&lt;column_name&gt;"="&lt;xpath_query&gt;",  
 ... 
 ["xml.map.specification.&lt;element_name>"="&lt;map_specification&gt;"  
 ...   
