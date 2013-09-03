@@ -19,7 +19,8 @@ TBLPROPERTIES (
 "xmlinput.end"="&lt;end_tag&gt;"   
 );  
 
-For example, the following XML...
+For example, the following XML...   
+
 &lt;records&gt;   
  &lt;record customer_id=&quot;0000-JTALA&quot;&gt;    
   &lt;demographics&gt;   
@@ -58,6 +59,6 @@ STORED AS
 INPUTFORMAT ’com.ibm.spss.hive.serde2.xml.XmlInputFormat’   
 OUTPUTFORMAT ’org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat’   
 TBLPROPERTIES (   
-"xmlinput.start"="<record customer",   
-"xmlinput.end"="</record>"  
+"xmlinput.start"="&lt;record customer",   
+"xmlinput.end"="&lt;/record&gt;"  
 );   
