@@ -1,3 +1,9 @@
+## Installation 
+
+Copy hivexmlserde-1.0.0.0.jar to HIVE_HOME/auxlib
+
+## Usage 
+
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
 
 CREATE [EXTERNAL] TABLE &lt;table_name&gt; (&lt;column_specifications&gt;)    
