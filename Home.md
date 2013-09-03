@@ -20,7 +20,7 @@ TBLPROPERTIES (
 );
 
 For example, the following XML...
-&lt;records&gt;
+`&lt;records&gt;
  &lt;record customer_id=&quot;0000-JTALA&quot;&gt;
   &lt;demographics&gt;
    &lt;gender&gt;F&lt;/gender&gt;
@@ -44,7 +44,7 @@ For example, the following XML...
    &lt;default&gt;0&lt;/default&gt;
   &lt;/financial&gt;
  &lt;/record&gt;
-&lt;/records&gt;
+&lt;/records&gt;`
 
 ...would be represented by the following Hive DDL.
 
