@@ -1,12 +1,12 @@
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
 
-CREATE [EXTERNAL] TABLE <table_name> (&lt;column_specifications&gt;)    
+CREATE [EXTERNAL] TABLE &lt;table_name&gt; (&lt;column_specifications&gt;)    
 ROW FORMAT SERDE "com.ibm.spss.hive.serde2.xml.XmlSerDe"    
 WITH SERDEPROPERTIES (  
 ["xml.processor.class"="&lt;xml_processor_class_name&gt;",]  
 "column.xpath.&lt;column_name&gt;"="&lt;xpath_query&gt;",  
 ... 
-["xml.map.specification.&lt;element_name>"="&lt;map_specification&gt;"  
+["xml.map.specification.&lt;element_name&gt;"="&lt;map_specification&gt;"  
 ...   
 ]  
 )  
@@ -48,7 +48,7 @@ For example, the following XML...
 &lt;/records&gt;
 ...would be represented by the following Hive DDL.  
 
-CREATE TABLE xml_bank(customer_id STRING, demographics map<string,string>, financial map<string,string>)  
+CREATE TABLE xml_bank(customer_id STRING, demographics map&lt;string,string&gt;, financial map&lt;string,string&gt;)  
 ROW FORMAT SERDE ’com.ibm.spss.hive.serde2.xml.XmlSerDe’  
 WITH SERDEPROPERTIES (   
 "column.xpath.customer_id"="/record/@customer_id",   
@@ -88,9 +88,9 @@ The XML sequences of elements can be represented as Hive arrays of primitive or 
 following example shows how the user can define an array of strings using content of the XML &lt;result&gt;
 element.
 #### XML data
-&lt;result&gt;03.06.2009</result&gt;       
-&lt;result&gt;03.06.2010</result&gt;      
-&lt;result&gt;03.06.2011</result&gt;    
+&lt;result&gt;03.06.2009&lt;/result&gt;       
+&lt;result&gt;03.06.2010&lt;/result&gt;      
+&lt;result&gt;03.06.2011&lt;/result&gt;    
 #### Hive DDL and raw data
 result array&lt;string&gt;    
 {"result":["03.06.2009","03.06.2010",...]}
@@ -98,7 +98,7 @@ result array&lt;string&gt;
 ### Maps
 The XML schema does not provide native support for maps. There are three common approaches to
 modeling maps in XML. To accommodate the different approaches we use the following syntax:
-"xml.map.specification.&lt;element_name>"="&lt;key&gt;-&gt;&lt;value&gt;"
+"xml.map.specification.&lt;element_name&gt;"="&lt;key&gt;-&gt;&lt;value&gt;"
 where
 * element_name - The name of the XML element to be considered as a map entry
 * key - The map entry key XML node
@@ -132,7 +132,7 @@ Use an attribute value as a key and the element content as a value.
 &lt;entry name=”key2”&gt;value2&lt;/entry&gt;
 &lt;entry name=”key3”&gt;value3&lt;/entry&gt;
 ##### Mapping, Hive DDL, and raw data
-"xml.map.specification.entry"="@name->#content"    
+"xml.map.specification.entry"="@name-&gt;#content"    
 result map&lt;string,string&gt;    
 {"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}  
 
@@ -142,31 +142,30 @@ result map&lt;string,string&gt;
 &lt;entry name=”key2” value=”value2”/&gt;
 &lt;entry name=”key3” value=”value3”/&gt;
 ##### Mapping, Hive DDL, and raw data
-"xml.map.specification.entry"="@name->@value"   
+"xml.map.specification.entry"="@name-&gt;@value"   
 result map&lt;string,string&gt;   
 {"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}   
 
 ### Complex Content
 Complex content being used as a primitive type will be converted to a valid XML string by adding a root
-element called <string>. Consider the following XML:  
+element called &lt;string&gt;. Consider the following XML:  
 &lt;dataset&gt;
 &lt;value&gt;10&lt;/value&gt;
 &lt;value&gt;20&lt;/value&gt;
 &lt;value&gt;30&lt;/value&gt;
 &lt;/dataset&gt;  
 
-The XPath expression /dataset/* will result in a number of <value> XML nodes being returned. If the
+The XPath expression /dataset/* will result in a number of &lt;value&gt; XML nodes being returned. If the
 target field is of primitive type the implementation will transform the result of the query to the valid
 XML by adding the &lt;string&gt; root node.
 
 &lt;string&gt;
-&lt;value>10&lt;/value&gt;
-&lt;value>20&lt;/value&gt;
-&lt;value>30&lt;/value&gt;
+&lt;value&gt;10&lt;/value&gt;
+&lt;value&gt;20&lt;/value&gt;
+&lt;value&gt;30&lt;/value&gt;
 &lt;/string&gt;
 
-Note: The implementation will not add a root element <string> If the result of the query is a single XML
-element.
+Note: The implementation will not add a root element &lt;string&gt; If the result of the query is a single XML element.
 
 #### Text Content
 The whitespace-only text content of an XML element is ignored.
