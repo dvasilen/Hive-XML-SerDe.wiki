@@ -138,32 +138,34 @@ result map&lt;string,string&gt;
 
 #### Attribute to Attribute
 ##### XML data
-<entry name=”key1” value=”value1”/>
-<entry name=”key2” value=”value2”/>
-<entry name=”key3” value=”value3”/>
+&lt;entry name=”key1” value=”value1”/&gt;
+&lt;entry name=”key2” value=”value2”/&gt;
+&lt;entry name=”key3” value=”value3”/&gt;
 ##### Mapping, Hive DDL, and raw data
 "xml.map.specification.entry"="@name->@value"
-result map<string,string>
+result map&lt;string,string&gt;
 {"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}
 
 ### Complex Content
 Complex content being used as a primitive type will be converted to a valid XML string by adding a root
 element called <string>. Consider the following XML:
-<dataset>
-<value>10</value>
-<value>20</value>
-<value>30</value>
-</dataset>
+&lt;dataset&gt;
+&lt;value&gt;10&lt;/value&gt;
+&lt;value&gt;20&lt;/value&gt;
+&lt;value&gt;30&lt;/value&gt;
+&lt;/dataset&gt;
 The XPath expression /dataset/* will result in a number of <value> XML nodes being returned. If the
 target field is of primitive type the implementation will transform the result of the query to the valid
 XML by adding the <string> root node.
-<string>
-<value>10</value>
-<value>20</value>
-<value>30</value>
-</string>
+
+&lt;string&gt;
+&lt;value>10&lt;/value&gt;
+&lt;value>20&lt;/value&gt;
+&lt;value>30&lt;/value&gt;
+&lt;/string&gt;
 Note: The implementation will not add a root element <string> If the result of the query is a single XML
 element.
+
 #### Text Content
 The whitespace-only text content of an XML element is ignored.
 
