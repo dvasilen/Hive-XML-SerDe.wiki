@@ -1,6 +1,5 @@
 ## Installation 
-
-Copy hivexmlserde-1.0.0.0.jar to HIVE_HOME/auxlib
+Download the latest version of the [hivexmlserde-<version>.jar](http://search.maven.org/#search|ga|1|a%3A%22hivexmlserde%22) and copy it to HIVE_HOME/auxlib
 
 ## Usage 
 
