@@ -176,7 +176,7 @@ Note: The implementation will not add a root element &lt;string&gt; If the resul
 The whitespace-only text content of an XML element is ignored.
 
 ## Note
-It is important to note that due to still open Apache Hive issue you have to set the xmlinput.start and xmlinput.end values explicitly for your Hive session as shown below:
+It is important to note that due to Apache Hive issue with propagating table properties to the Hadoop InputFormat you have to set the xmlinput.start and xmlinput.end values explicitly for your Hive session as shown below:
 
 set xmlinput.start=&lt;record customer;   
 set xmlinput.end=&lt;/record&gt;;  
