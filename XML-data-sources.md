@@ -6,7 +6,7 @@ Download the latest version of the [hivexmlserde.jar](http://search.maven.org/#s
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
 
 CREATE [EXTERNAL] TABLE &lt;table_name&gt; (&lt;column_specifications&gt;)    
-ROW FORMAT SERDE "com.ibm.spss.hive.serde2.xml.XmlSerDe"    
+ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'    
 WITH SERDEPROPERTIES (  
 ["xml.processor.class"="&lt;xml_processor_class_name&gt;",]  
 "column.xpath.&lt;column_name&gt;"="&lt;xpath_query&gt;",  
@@ -16,8 +16,8 @@ WITH SERDEPROPERTIES (
 ]  
 )  
 STORED AS  
-INPUTFORMAT "com.ibm.spss.hive.serde2.xml.XmlInputFormat"   
-OUTPUTFORMAT "org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat"   
+INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'   
+OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'   
 [LOCATION "&lt;data_location&gt;"]   
 TBLPROPERTIES (   
 "xmlinput.start"="&lt;start_tag ",   
@@ -54,15 +54,15 @@ For example, the following XML...
 ...would be represented by the following Hive DDL.  
 
 CREATE TABLE xml_bank(customer_id STRING, demographics map&lt;string,string&gt;, financial map&lt;string,string&gt;)  
-ROW FORMAT SERDE ’com.ibm.spss.hive.serde2.xml.XmlSerDe’  
+ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'  
 WITH SERDEPROPERTIES (   
 "column.xpath.customer_id"="/record/@customer_id",   
-"column.xpath.demographics"="/record/demographics/*",  
-"column.xpath.financial"="/record/financial/*"   
+"column.xpath.demographics"="/record/demographics",  
+"column.xpath.financial"="/record/financial"   
 )   
 STORED AS   
-INPUTFORMAT ’com.ibm.spss.hive.serde2.xml.XmlInputFormat’   
-OUTPUTFORMAT ’org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat’   
+INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'   
+OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'   
 TBLPROPERTIES (   
 "xmlinput.start"="&lt;record customer",   
 "xmlinput.end"="&lt;/record&gt;"  
