@@ -1,5 +1,6 @@
 ## Installation 
-Download the latest version of the [hivexmlserde.jar](http://search.maven.org/#browse|-399485899) 
+Download the latest version of the [hivexmlserde.jar](http://search.maven.org/remotecontent?filepath=com/ibm/spss/hive/serde2/xml/hivexmlserde/1.0.4.0/hivexmlserde-1.0.4.0.jar) 
+
 and copy it to HIVE_HOME/auxlib or add to hive session with command (hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar).
 
 ## Usage 
