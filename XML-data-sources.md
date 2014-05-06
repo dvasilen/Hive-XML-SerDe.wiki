@@ -1,78 +1,80 @@
 ## Installation 
 Download the latest version of the [hivexmlserde.jar](http://search.maven.org/remotecontent?filepath=com/ibm/spss/hive/serde2/xml/hivexmlserde/1.0.4.0/hivexmlserde-1.0.4.0.jar) 
 
-and copy it to HIVE_HOME/auxlib or add to hive session with command (hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar).
-
+and copy it to HIVE_HOME/auxlib or add to hive session with command 
+```
+hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar).
+```
 ## Usage 
 
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
-
-CREATE [EXTERNAL] TABLE &lt;table_name&gt; (&lt;column_specifications&gt;)    
-ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'    
-WITH SERDEPROPERTIES (  
-["xml.processor.class"="&lt;xml_processor_class_name&gt;",]  
-"column.xpath.&lt;column_name&gt;"="&lt;xpath_query&gt;",  
-... 
-["xml.map.specification.&lt;element_name&gt;"="&lt;map_specification&gt;"  
-...   
-]  
-)  
-STORED AS  
-INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'   
-OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'   
-[LOCATION "&lt;data_location&gt;"]   
-TBLPROPERTIES (   
-"xmlinput.start"="&lt;start_tag ",   
-"xmlinput.end"="&lt;end_tag&gt;"   
-);  
-
+```sql
+CREATE [EXTERNAL] TABLE <table_name> (<column_specifications>)
+ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'
+WITH SERDEPROPERTIES (
+["xml.processor.class"="<xml_processor_class_name>",]
+"column.xpath.<column_name>"="<xpath_query>",
+... ["xml.map.specification.<element_name>"="<map_specification>"
+...
+]
+)
+STORED AS
+INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'
+OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'
+[LOCATION "<data_location>"]
+TBLPROPERTIES (
+"xmlinput.start"="<start_tag ",
+"xmlinput.end"="<end_tag>"
+);
+```
 For example, the following XML...   
-
-&lt;records&gt;   
- &lt;record customer_id=&quot;0000-JTALA&quot;&gt;    
-  &lt;demographics&gt;   
-   &lt;gender&gt;F&lt;/gender&gt;   
-   &lt;agecat&gt;1&lt;/agecat&gt;   
-   &lt;edcat&gt;1&lt;/edcat&gt;   
-   &lt;jobcat&gt;2&lt;/jobcat&gt;   
-   &lt;empcat&gt;2&lt;/empcat&gt;    
-   &lt;retire&gt;0&lt;/retire&gt;  
-   &lt;jobsat&gt;1&lt;/jobsat&gt;      
-   &lt;marital&gt;1&lt;/marital&gt;       
-   &lt;spousedcat&gt;1&lt;/spousedcat&gt;       
-   &lt;residecat&gt;4&lt;/residecat&gt;    
-   &lt;homeown&gt;0&lt;/homeown&gt;   
-   &lt;hometype&gt;2&lt;/hometype&gt;   
-   &lt;addresscat&gt;2&lt;/addresscat&gt;  
- &lt;/demographics&gt;   
- &lt;financial&gt;   
-   &lt;income&gt;18&lt;/income&gt;   
-   &lt;creddebt&gt;1.003392&lt;/creddebt&gt;  
-   &lt;othdebt&gt;2.740608&lt;/othdebt&gt;  
-   &lt;default&gt;0&lt;/default&gt;   
-  &lt;/financial&gt;   
- &lt;/record&gt;   
-&lt;/records&gt;    
+```xml
+<records>
+<record customer_id="0000-JTALA">
+<demographics>
+<gender>F</gender>
+<agecat>1</agecat>
+<edcat>1</edcat>
+<jobcat>2</jobcat>
+<empcat>2</empcat>
+<retire>0</retire>
+<jobsat>1</jobsat>
+<marital>1</marital>
+<spousedcat>1</spousedcat>
+<residecat>4</residecat>
+<homeown>0</homeown>
+<hometype>2</hometype>
+<addresscat>2</addresscat>
+</demographics>
+<financial>
+<income>18</income>
+<creddebt>1.003392</creddebt>
+<othdebt>2.740608</othdebt>
+<default>0</default>
+</financial>
+</record>
+</records>
+```
 ...would be represented by the following Hive DDL.  
-
-CREATE TABLE xml_bank(customer_id STRING, demographics map&lt;string,string&gt;, financial map&lt;string,string&gt;)  
-ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'  
-WITH SERDEPROPERTIES (   
-"column.xpath.customer_id"="/record/@customer_id",   
-"column.xpath.demographics"="/record/demographics",  
-"column.xpath.financial"="/record/financial"   
-)   
-STORED AS   
-INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'   
-OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'   
-TBLPROPERTIES (   
-"xmlinput.start"="&lt;record customer",   
-"xmlinput.end"="&lt;/record&gt;"  
-); 
-  
+```sql
+CREATE TABLE xml_bank(customer_id STRING, demographics map<string,string>, financial map<string,string>)
+ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'
+WITH SERDEPROPERTIES (
+"column.xpath.customer_id"="/record/@customer_id",
+"column.xpath.demographics"="/record/demographics",
+"column.xpath.financial"="/record/financial"
+)
+STORED AS
+INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'
+OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.IgnoreKeyTextOutputFormat'
+TBLPROPERTIES (
+"xmlinput.start"="<record customer",
+"xmlinput.end"="</record>"
+);
+```  
 ## Limitations
-
-Only the XPath 1.0 specification is currently supported. The local part of the qualified names for the elements and attributes are used when handling Hive field names. The namespace prefixes are ignored.
+* The entire XML file should be a single line (i.e. no newlines in the XML).
+* Only the XPath 1.0 specification is currently supported. The local part of the qualified names for the elements and attributes are used when handling Hive field names. The namespace prefixes are ignored.
 
 ## XML to Hive Data Types Mapping
 
@@ -85,28 +87,35 @@ The XML element can be directly mapped to the Hive structure type so that all th
 data members. The content of the element becomes an additional member of primitive or complex type.
 
 #### XML data
-&lt;result name="ID_DATUM"&gt;03.06.2009&lt;/result&gt;   
-#### Hive DDL and raw data  
-struct&lt;name:string,result:string&gt;    
+```xml
+<result name="ID_DATUM">03.06.2009</result>
+```
+#### Hive DDL and raw data
+```json
+struct<name:string,result:string>
 {"name":"ID_DATUM", "result":"0.3.06.2009"}
-
+```
 ### Arrays
 The XML sequences of elements can be represented as Hive arrays of primitive or complex type. The
 following example shows how the user can define an array of strings using content of the XML &lt;result&gt;
 element.
 #### XML data
-&lt;result&gt;03.06.2009&lt;/result&gt;       
-&lt;result&gt;03.06.2010&lt;/result&gt;      
-&lt;result&gt;03.06.2011&lt;/result&gt;    
+```xml
+<result>03.06.2009</result>
+<result>03.06.2010</result>
+<result>03.06.2011</result>
+```
 #### Hive DDL and raw data
-result array&lt;string&gt;    
+```json
+result array<string>    
 {"result":["03.06.2009","03.06.2010",...]}
-
+```
 ### Maps
 The XML schema does not provide native support for maps. There are three common approaches to
 modeling maps in XML. To accommodate the different approaches we use the following syntax:
-"xml.map.specification.&lt;element_name&gt;"="&lt;key&gt;-&gt;&lt;value&gt;"
-where
+```
+"xml.map.specification.<element_name>"="<key>-><value>"
+``` where
 * element_name - The name of the XML element to be considered as a map entry
 * key - The map entry key XML node
 * value - The map entry value XML node
@@ -176,5 +185,3 @@ Note: The implementation will not add a root element &lt;string&gt; If the resul
 
 #### Text Content
 The whitespace-only text content of an XML element is ignored.
-
-
