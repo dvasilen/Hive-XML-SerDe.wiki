@@ -92,14 +92,14 @@ select customer, income demographics, financial from xml_bank limit 1;
 ```
 The result set of the query is `customer_id:string, income:string, demographics:map<string,string>, financial:map<string,string>`. For clarity, we have split the result of a single row over three lines.
 ```json
-0000-JTALA
-200000 
+"0000-JTALA"
+"200000"
 {"gender":"F", "agecat":"1", "edcat":"1", "jobcat":"2", "empcat":"2", "retire":"0", "jobsat":"1", "marital":"1", "spousedcat":"1", "residecat":"4", "homeown":"0", "hometype":"2", "addresscat":"2"}
 {"income": "18", "creddebt": "1.003392", "othdebt": "2.740608", "default": "0"}
 ```  
 ## Limitations
-* The entire XML file should be a single line (i.e. no newlines in the XML).
-* The XML is split into records using the delimiting text in xmlinput.start and xmlinput.end. Anything outside these tags is ignored.
+* The entire XML file should be a single line (i.e. no newlines in the XML). (A simple unix command to strip newlines is `tr '\n\r' ' ' < source.xml > processed.xml`.) 
+* The XML is split into records using the delimiting text in `xmlinput.start` and `xmlinput.end` properties. Anything outside these tags is ignored.
 * Only the XPath 1.0 specification is currently supported. The local part of the qualified names for the elements and attributes are used when handling Hive field names. The namespace prefixes are ignored.
 
 ## XML to Hive Data Types Mapping
@@ -150,9 +150,16 @@ select income from xml_bank;
 The XML element can be directly mapped to the Hive structure type so that all the attributes become the
 data members. The content of the element becomes an additional member of primitive or complex type.
 
+* **Hive DDL**
+```sql
+result STRUCT<name:STRING,result:STRING>,
+....
+....
+"column.xpath.result"="/record/result",
+```
 * **XML data**
 ```xml
-<result name="ID_DATUM">03.06.2009</result>
+<record><result name="ID_DATUM">03.06.2009</result></record>
 ```
 * **Hive DDL and raw data**
 ```json
@@ -163,16 +170,26 @@ struct<name:string,result:string>
 The XML sequences of elements can be represented as Hive arrays of primitive or complex type. The
 following example shows how the user can define an array of strings using content of the XML `<result>`
 element.
+* **Hive DDL**
+```sql
+result ARRAY<STRING>,
+....
+....
+"column.xpath.result"="/record/result",
+```
 * **XML data**
 ```xml
+<record>
 <result>03.06.2009</result>
 <result>03.06.2010</result>
 <result>03.06.2011</result>
+</record>
 ```
 * **Hive DDL and raw data**
 ```json
 result array<string>    
-{"result":["03.06.2009","03.06.2010",...]}
+
+["03.06.2009","03.06.2010",...]
 ```
 ### 4. Maps
 The XML schema does not provide native support for maps. There are three common approaches to
@@ -197,46 +214,110 @@ follows.
 #### 4.1) Element name to content 
 The name of the element is used as a key and the content as a value. This is one of the common techniques and is used by default when mapping XML to Hive map types. The obvious limitation with this approach is that the map key can be only of type string.
 
+* **Hive DDL**
+```sql
+result MAP<STRING,STRING>,
+....
+"column.xpath.result"="/record/result",
+```
 * **XML data**
 ```xml
+<record>
+<result>
 <entry1>value1</entry1>
 <entry2>value2</entry2>
 <entry3>value3</entry3>
+</result>
+</record>
 ```
 * **Mapping, Hive DDL, and raw data**
 
 In this case you do not need to specify a mapping because the name of the element is used as a key and the content as a value by default. 
 ```
 result map<string,string>
-{"result":{"entry1": "value1", "entry2": "value2", "entry3": "value3"}}
+{"entry1": "value1", "entry2": "value2", "entry3": "value3"}
 ```
 
 #### 4.2) Attribute to Element Content
 
 Use an attribute value as a key and the element content as a value.
 
+* **Hive DDL**
+```sql
+result MAP<STRING,STRING>,
+....
+"column.xpath.result"="/record/result",
+"xml.map.specification.entry"="@name->#content"
+```
 * **XML data**
 ```xml
-<entry name=”key1”>value1</entry> <entry name=”key2”>value2</entry> <entry name=”key3”>value3</entry>
+<record>
+ <result>
+  <entry name=”key1”>value1</entry>
+  <entry name=”key2”>value2</entry>
+  <entry name=”key3”>value3</entry>
+ </result>
+</record>
 ```
 * **Mapping, Hive DDL, and raw data**
 ```
 "xml.map.specification.entry"="@name->#content"
 result map<string,string>
 
-{"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}
+{"key1": "value1", "key2": "value2", "key3": "value3"}
 ```
 #### 4.3) Attribute to Attribute
 When the field name and the field values are available as attributes, use this syntax to extract the content.
+* **Hive DDL**
+```sql
+result MAP<STRING,STRING>,
+....
+"column.xpath.result"="/record/result",
+"xml.map.specification.entry"="@name->@value"
+```
+
 * **XML data**
 ```xml
-<entry name=”key1” value=”value1”/> <entry name=”key2” value=”value2”/> <entry name=”key3” value=”value3”/>
+<record>
+ <result>
+  <entry name=”key1” value=”value1”/>
+  <entry name=”key2” value=”value2”/>
+  <entry name=”key3” value=”value3”/>
+ </result>
+</record>
+```
+#### 4.4) Attribute to XML element name
+When the field name is available as an attribute and you want to extract the element name.
+* **Hive DDL**
+```sql
+result MAP<STRING,STRING>,
+....
+"column.xpath.result"="/record/result",
+"xml.map.specification.entry1"="@name->entry1"
+"xml.map.specification.entry2"="@name->entry2"
+"xml.map.specification.entry3"="@name->entry3"
+```
+
+* **XML data**
+```xml
+<record>
+ <result>
+  <entry1 name=”key1”/>
+  <entry2 name=”key2”/>
+  <entry3 name=”key3”/>
+ </result>
+</record>
+```
+* **Mapping, Hive DDL, and raw data**
+```
+result map<string,string>
+{"key1": "entry1", "key2": "entry2", "key3": "entry3"}
 ```
 * **Mapping, Hive DDL, and raw data**
 ```
 "xml.map.specification.entry"="@name->@value"
 result map<string,string>
-{"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}
+{"key1": "value1", "key2": "value2", "key3": "value3"}
 ```
 ### 5. Complex Content
 
