@@ -3,10 +3,10 @@ Download the latest version of the [hivexmlserde.jar](http://search.maven.org/re
 `hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar.`.
 Alternatively you can add it to your hive session with the following hive commands.
 ```
-add jar <localpath/hivexmlserde-x.x.x.x.jar>;
+add jar localpath/hivexmlserde-x.x.x.x.jar;
 ```
 
-### Apache Maven dependency
+**Apache Maven dependency**
 ```xml
 <dependency>
     <groupId>com.ibm.spss.hive.serde2.xml</groupId>
@@ -315,17 +315,20 @@ result MAP<STRING,STRING>,
 result map<string,string>
 {"key1": "entry1", "key2": "entry2", "key3": "entry3"}
 ```
-* **Mapping, Hive DDL, and raw data**
-```
-"xml.map.specification.entry"="@name->@value"
-result map<string,string>
-{"key1": "value1", "key2": "value2", "key3": "value3"}
-```
 ### 5. Complex Content
 
-Complex content being used as a primitive type will be converted to a valid XML string by adding a root element called <string>. Consider the following XML:
+Complex content being used as a primitive type will be converted to a valid XML string by adding a root element called `<string>`. Consider the following XML:
+* **Hive DDL**
+```sql
+rawxml STRING,
+....
+"column.xpath.rawxml"="/record/dataset/*",
+```
+* **XML**
 ```xml
-<dataset> <value>10</value> <value>20</value> <value>30</value> </dataset>
+<record>
+  <dataset> <value>10</value> <value>20</value> <value>30</value> </dataset>
+</record>
 ```
 The XPath expression `/dataset/*` will result in a number of `<value>` XML nodes being returned. If the
 target field is of primitive type the implementation will transform the result of the query to the valid
@@ -333,7 +336,7 @@ XML by adding the `<string>` root node.
 ```xml
 <string> <value>10</value> <value>20</value> <value>30</value> </string>
 ```
-Note: The implementation will not add a root element <string> If the result of the query is a single XML element.
+*Note: The implementation will not add a root element <string> If the result of the query is a single XML element.*
 
 ### 5. Text Content
 
