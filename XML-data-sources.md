@@ -1,10 +1,21 @@
 ## Installation 
-Download the latest version of the [hivexmlserde.jar](http://search.maven.org/remotecontent?filepath=com/ibm/spss/hive/serde2/xml/hivexmlserde/1.0.4.0/hivexmlserde-1.0.4.0.jar) 
+Download the latest version of the [hivexmlserde.jar](http://search.maven.org/remotecontent?filepath=com/ibm/spss/hive/serde2/xml/hivexmlserde/1.0.4.0/hivexmlserde-1.0.4.0.jar) and copy it to HIVE_HOME/auxlib or add to hive session with command 
+`hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar.`.
+Alternatively you can add it to your hive session with the following hive commands.
+```
+add jar <localpath/hivexmlserde-x.x.x.x.jar>;
+```
 
-and copy it to HIVE_HOME/auxlib or add to hive session with command 
+### Apache Maven dependency
+```xml
+<dependency>
+    <groupId>com.ibm.spss.hive.serde2.xml</groupId>
+    <artifactId>hivexmlserde</artifactId>
+    <version>x.x.x.x</version>
+</dependency>
 ```
-hive --auxpath LIB_PATH/hivexmlserde-x.x.x.x.jar).
-```
+The latest and previous versions are listed at [search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ca%3A%22hivexmlserde%22).
+
 ## Usage 
 
 The XML SerDe allows the user to map the XML schema to Hive data types through the Hive Data Definition Language (DDL), according to the following rules.
@@ -31,6 +42,7 @@ For example, the following XML...
 ```xml
 <records>
 	<record customer_id="0000-JTALA">
+		<income>200000</income>		
 		<demographics>
 			<gender>F</gender>
 			<agecat>1</agecat>
@@ -60,10 +72,11 @@ For example, the following XML...
 ```
 ...would be represented by the following Hive DDL.  
 ```sql
-CREATE TABLE xml_bank(customer_id STRING, demographics map<string,string>, financial map<string,string>)
+CREATE TABLE xml_bank(customer_id STRING, income BIGINT, demographics map<string,string>, financial map<string,string>)
 ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'
 WITH SERDEPROPERTIES (
 "column.xpath.customer_id"="/record/@customer_id",
+"column.xpath.income"="/record/income/text()",
 "column.xpath.demographics"="/record/demographics",
 "column.xpath.financial"="/record/financial"
 )
@@ -74,6 +87,15 @@ TBLPROPERTIES (
 "xmlinput.start"="<record customer",
 "xmlinput.end"="</record>"
 );
+
+select customer, income demographics, financial from xml_bank limit 1; 
+```
+The result set of the query is `customer_id:string, income:string, demographics:map<string,string>, financial:map<string,string>`. For clarity, we have split the result of a single row over three lines.
+```json
+0000-JTALA
+200000 
+{"gender":"F", "agecat":"1", "edcat":"1", "jobcat":"2", "empcat":"2", "retire":"0", "jobsat":"1", "marital":"1", "spousedcat":"1", "residecat":"4", "homeown":"0", "hometype":"2", "addresscat":"2"}
+{"income": "18", "creddebt": "1.003392", "othdebt": "2.740608", "default": "0"}
 ```  
 ## Limitations
 * The entire XML file should be a single line (i.e. no newlines in the XML).
@@ -84,8 +106,46 @@ TBLPROPERTIES (
 
 The data modeled in XML can be transformed to the Hive data types using the conventions documented
 below.
+### 1. Primitive types
+The XML element can be directly mapped to an XPath expression.
+1.1) Attribute
+* **Hive DDL**
+```sql
+customer_id string,
+....
+....
+"column.xpath.customer_id"="/record/@customer_id",
+```
+* **XML data**
+```xml
+<record customer_id="ID_00_CUSTOMER">03.06.2009</result>
+```
+* **Result**
+```sql
+select customer_id from xml_bank;
 
-### 1. Structures
+ID_00_CUSTOMER
+```
+1.2) Content of an XML tag
+* **Hive DDL**
+```sql
+income BIGINT,
+....
+....
+"column.xpath.income"="/record/income/text()",
+```
+* **XML data**
+```xml
+<record customer_id="ID_00_CUSTOMER"><income>200000</income></result>
+```
+* **Result**
+```sql
+select income from xml_bank;
+
+200000
+```
+
+### 2. Structures
 
 The XML element can be directly mapped to the Hive structure type so that all the attributes become the
 data members. The content of the element becomes an additional member of primitive or complex type.
@@ -195,4 +255,3 @@ Note: The implementation will not add a root element <string> If the result of t
 ### 5. Text Content
 
 The whitespace-only text content of an XML element is ignored.
-
