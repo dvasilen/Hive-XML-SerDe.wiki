@@ -108,7 +108,7 @@ The data modeled in XML can be transformed to the Hive data types using the conv
 below.
 ### 1. Primitive types
 The XML element can be directly mapped to an XPath expression.
-1.1) Attribute
+#### 1.1) Attribute
 * **Hive DDL**
 ```sql
 customer_id string,
@@ -126,7 +126,7 @@ select customer_id from xml_bank;
 
 ID_00_CUSTOMER
 ```
-1.2) Content of an XML tag
+#### 1.2) Content of an XML tag
 * **Hive DDL**
 ```sql
 income BIGINT,
@@ -159,7 +159,7 @@ data members. The content of the element becomes an additional member of primiti
 struct<name:string,result:string>
 {"name":"ID_DATUM", "result":"0.3.06.2009"}
 ```
-### 2. Arrays
+### 3. Arrays
 The XML sequences of elements can be represented as Hive arrays of primitive or complex type. The
 following example shows how the user can define an array of strings using content of the XML `<result>`
 element.
@@ -174,7 +174,7 @@ element.
 result array<string>    
 {"result":["03.06.2009","03.06.2010",...]}
 ```
-### 3. Maps
+### 4. Maps
 The XML schema does not provide native support for maps. There are three common approaches to
 modeling maps in XML. To accommodate the different approaches we use the following syntax:
 ```
@@ -194,7 +194,7 @@ primitive type the complex content will be converted to string.
 The approaches to representing maps in XML, and their corresponding Hive DDL and raw data, is as
 follows.
 
-#### 3.1) Element name to content 
+#### 4.1) Element name to content 
 The name of the element is used as a key and the content as a value. This is one of the common techniques and is used by default when mapping XML to Hive map types. The obvious limitation with this approach is that the map key can be only of type string.
 
 * **XML data**
@@ -211,7 +211,7 @@ result map<string,string>
 {"result":{"entry1": "value1", "entry2": "value2", "entry3": "value3"}}
 ```
 
-#### 3.2) Attribute to Element Content
+#### 4.2) Attribute to Element Content
 
 Use an attribute value as a key and the element content as a value.
 
@@ -226,7 +226,7 @@ result map<string,string>
 
 {"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}
 ```
-#### 3.3) Attribute to Attribute
+#### 4.3) Attribute to Attribute
 When the field name and the field values are available as attributes, use this syntax to extract the content.
 * **XML data**
 ```xml
@@ -238,7 +238,7 @@ When the field name and the field values are available as attributes, use this s
 result map<string,string>
 {"result":{"key1": "value1", "key2": "value2", "key3": "value3"}}
 ```
-### 4. Complex Content
+### 5. Complex Content
 
 Complex content being used as a primitive type will be converted to a valid XML string by adding a root element called <string>. Consider the following XML:
 ```xml
