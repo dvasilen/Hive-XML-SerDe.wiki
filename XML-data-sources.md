@@ -99,7 +99,8 @@ The result set of the query is `customer_id:string, income:string, demographics:
 ```  
 ## Limitations
 * The entire XML file should be a single line (i.e. no newlines in the XML). (A simple unix command to strip newlines is `tr '\n\r' ' ' < source.xml > processed.xml`.) 
-* The XML is split into records using the delimiting text in `xmlinput.start` and `xmlinput.end` properties. Anything outside these tags is ignored.
+* The XML is split into records using the delimiting text in `xmlinput.start` and `xmlinput.end` properties. Anything outside these tags is ignored. The implementation looks for the byte sequences for the start and end. The approach is similar to [Mahout's XMLInputFormat](https://github.com/apache/mahout/blob/ad84344e4055b1e6adff5779339a33fa29e1265d/examples/src/main/java/org/apache/mahout/classifier/bayes/XmlInputFormat.java)
+
 * Only the XPath 1.0 specification is currently supported. The local part of the qualified names for the elements and attributes are used when handling Hive field names. The namespace prefixes are ignored.
 
 ## XML to Hive Data Types Mapping
