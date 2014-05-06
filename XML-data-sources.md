@@ -25,7 +25,8 @@ ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'
 WITH SERDEPROPERTIES (
 ["xml.processor.class"="<xml_processor_class_name>",]
 "column.xpath.<column_name>"="<xpath_query>",
-... ["xml.map.specification.<element_name>"="<map_specification>"
+... 
+["xml.map.specification.<xml_element_name>"="<map_specification>"
 ...
 ]
 )
