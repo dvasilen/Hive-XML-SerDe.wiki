@@ -78,8 +78,8 @@ ROW FORMAT SERDE 'com.ibm.spss.hive.serde2.xml.XmlSerDe'
 WITH SERDEPROPERTIES (
 "column.xpath.customer_id"="/record/@customer_id",
 "column.xpath.income"="/record/income/text()",
-"column.xpath.demographics"="/record/demographics",
-"column.xpath.financial"="/record/financial"
+"column.xpath.demographics"="/record/demographics/*",
+"column.xpath.financial"="/record/financial/*"
 )
 STORED AS
 INPUTFORMAT 'com.ibm.spss.hive.serde2.xml.XmlInputFormat'
