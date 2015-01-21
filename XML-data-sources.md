@@ -342,3 +342,7 @@ XML by adding the `<string>` root node.
 ### 5. Text Content
 
 The whitespace-only text content of an XML element is ignored.
+
+### 6. References 
+
+[Dmitry Vasilenko, Mahesh Kurapati, Efficient Processing of XML Documents in Hadoop Map Reduce. International Journal on Computer Science and Engineering, Vol. 6, Issue 09, p. 329-333](http://www.enggjournals.com/ijcse/doc/IJCSE14-06-09-012.pdf)
