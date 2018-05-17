@@ -89,7 +89,7 @@ TBLPROPERTIES (
 "xmlinput.end"="</record>"
 );
 
-select customer_id, income demographics, financial from xml_bank limit 1; 
+select customer_id, income, demographics, financial from xml_bank limit 1; 
 ```
 The result set of the query is `customer_id:string, income:string, demographics:map<string,string>, financial:map<string,string>`. For clarity, we have split the result of a single row over three lines.
 ```json
