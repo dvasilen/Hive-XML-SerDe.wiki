@@ -107,7 +107,7 @@ The result set of the query is `customer_id:string, income:string, demographics:
 ## XML to Hive Data Types Mapping
 
 The data modeled in XML can be transformed to the Hive data types using the conventions documented
-below. If you are familiar with Java code, you can also examine the test cases in the built in [Hive XML Serde test scripts] (https://github.com/dvasilen/Hive-XML-SerDe/blob/master/src/test/java/com/ibm/spss/hive/serde2/xml/processor/java/JavaXPathProcessorTest.java). Some of the more common use cases are documented here.
+below. If you are familiar with Java code, you can also examine the test cases in the built in [Hive XML Serde test scripts](https://github.com/dvasilen/Hive-XML-SerDe/blob/master/src/test/java/com/ibm/spss/hive/serde2/xml/processor/java/JavaXPathProcessorTest.java). Some of the more common use cases are documented here.
 
 ### 1. Primitive types
 The XML element can be directly mapped to an XPath expression.
